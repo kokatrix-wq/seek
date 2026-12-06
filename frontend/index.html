@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Seek</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <script type="module" src="/static/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Aller au contenu</a>
+    <aside class="nav">
+      <a href="#radar" class="brand"
+        ><b class="brand-mark" aria-hidden="true">S</b
+        ><span>Seek</span></a
+      >
+      <nav id="nav" aria-label="Vues de l’application"></nav>
+      <div class="nav-end">
+        <span class="live-dot"></span> Espace local<button
+          id="theme"
+          class="icon"
+          aria-label="Changer le thème"
+          title="Changer le thème"
+        ></button>
+      </div>
+    </aside>
+    <div class="surface">
+      <header class="topbar">
+        <span
+          >Mon espace <i>/</i> <strong id="crumb">Radar d’offres</strong></span
+        ><time id="today"></time>
+      </header>
+      <main id="workspace" tabindex="-1"></main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  </body>
+</html>

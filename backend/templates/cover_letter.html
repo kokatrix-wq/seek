@@ -1,0 +1,3 @@
+{% extends "paper.html" %}
+{% block columns %}<main class="cv-main letter"><h2>{{ subject }}</h2>{% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}<p class="signature">{{ cv.name }}</p></main>{% endblock %}
+

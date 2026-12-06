@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Seek",
+  "description": "Enregistrer l'annonce de l'onglet actif dans le radar local.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {"default_title": "Importer dans Seek", "default_popup": "popup.html"},
+  "browser_specific_settings": {"gecko": {"id": "capture@seek.local", "strict_min_version": "115.0"}}
+}
+

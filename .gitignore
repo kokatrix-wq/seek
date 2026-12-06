@@ -1,0 +1,40 @@
+# Données créées sur le poste. backend/data/ contient le référentiel distribué.
+/data/
+*.db*
+*.sqlite*
+*.bak
+*.log
+.env*
+*.env
+*.key
+*.pem
+secrets.*
+
+# Environnements et résultats de compilation
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+*.zip
+*.tar.gz
+
+# Outils et fichiers de travail
+repomix*
+.traycer/
+.cursor/
+.vscode/
+.idea/
+/screenshots/
+/screenshot*
+/capture*.png
+/prompt*.md
+/prompt*.txt
+Thumbs.db
+.DS_Store
+desktop.ini

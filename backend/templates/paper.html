@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>{{ cv.name }} · {{ cv.title }}</title>
+<style>
+:root {--accent:{{ accent }};--sidebar-bg:#f0f3f5;--fs:9pt;--lh:1.34;--gap-section:11px;--gap-item:7px;--pad-y:13px}
+*{box-sizing:border-box}
+body{margin:0;background:#e4e6e9;color:#1e293b;font:var(--fs)/var(--lh) Inter,"Source Sans 3","Segoe UI",Arial,sans-serif}
+.no-print{background:white;padding:8px;font:13px "Segoe UI",sans-serif}
+button{margin:2px;padding:4px 8px;cursor:pointer}
+.cv-page{width:210mm;height:296mm;position:relative;overflow:hidden;background:white;margin:0 auto}
+.arch-A{background:linear-gradient(to right,var(--sidebar-bg) 0,var(--sidebar-bg) 65mm,#fff 65mm,#fff 100%)}
+.cv-header{width:210mm;background:var(--accent);color:white;position:relative;padding:calc(var(--pad-y) + 5px) 12mm;overflow:hidden}
+h1,h2,h3,p,ul{margin:0} h1{font-size:2.45em;line-height:1.12;letter-spacing:-.03em} .headline{font-size:1.4em;font-weight:600;margin:3px 0}
+.header-motif,.foot-motif{position:absolute;pointer-events:none}
+.header-motif{top:3mm;right:4mm;width:35mm;color:white;opacity:.12}
+.foot-motif{bottom:2mm;right:6mm;width:20mm;height:8mm;color:var(--accent);opacity:.55}.foot-motif svg{display:block;width:100%;height:100%}
+.cv-columns{position:relative;width:210mm}
+.cv-main,.cv-sidebar{padding:var(--pad-y) 12mm;overflow-wrap:anywhere;position:relative}
+.arch-A .cv-main{margin-left:65mm;width:145mm;padding-left:9mm;padding-right:9mm}
+.arch-A .cv-sidebar{position:absolute;top:0;left:0;width:65mm;padding-left:8mm;padding-right:7mm}
+section+section{margin-top:var(--gap-section)}h2{font-size:1.16em;color:var(--accent);border-bottom:1px solid #b5c3c7;line-height:1.28;margin-bottom:var(--gap-item);padding-bottom:2px}
+h3{font-size:1.08em;line-height:1.28}.meta{color:#475569}article+article{margin-top:var(--gap-item)}
+ul{padding-left:1.4em}li{margin:1px 0;text-wrap:pretty}.cv-main p{text-wrap:pretty}
+.arch-B .cv-sidebar{padding:var(--gap-section) 0 0}.arch-B .skill-groups{display:table;width:100%;table-layout:fixed}.arch-B .skill-group{display:table-cell;padding-right:3mm}
+.letter{font-size:1.18em;line-height:1.6;padding:14mm 16mm}.letter p{margin:5mm 0;white-space:pre-line}.signature{font-weight:bold}
+{% if header_style in ["line", "editorial"] %}
+.cv-header{background:white;color:var(--accent);border-bottom:3px solid var(--accent)}
+.header-motif{color:var(--accent)}
+{% if header_style == "editorial" %}
+h1,h2,h3{font-family:Georgia,serif}.cv-header{text-align:center;border-bottom:1px solid var(--accent)}
+{% endif %}
+{% endif %}
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    width: 210mm !important;
+    height: 296mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .cv-page {
+    width: 210mm !important;
+    height: 296mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: hidden !important;
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+</style></head>
+<body>
+{% macro career() %}{% if cv.summary %}<section><h2>Profil professionnel</h2><p>{{ cv.summary }}</p></section>{% endif %}
+{% if cv.experience %}<section><h2>Expérience professionnelle</h2>{% for job in cv.experience %}<article><h3>{{ job.title }}</h3><div class="meta">{{ [job.organization,job.dates]|select|join(' · ') }}</div>{% if job.bullets %}<ul>{% for bullet in job.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}</article>{% endfor %}</section>{% endif %}
+{% if cv.education %}<section><h2>Formation</h2>{% for item in cv.education %}<p>{{ item }}</p>{% endfor %}</section>{% endif %}{% endmacro %}
+{% macro sidebar() %}{% if cv.licenses %}<section><h2>Permis et habilitations</h2>{{ cv.licenses|join(' · ') }}</section>{% endif %}
+{% if cv.skill_groups %}<section><h2>Compétences</h2><div class="skill-groups">{% for group in cv.skill_groups %}<div class="skill-group"><strong>{{ group.label }}</strong><p>{{ group.skills|join(' · ') }}</p></div>{% endfor %}</div></section>{% endif %}
+{% for label,items in [('Outils',cv.tools),('Langues',cv.languages),("Centres d’intérêt",cv.interests)] %}{% if items %}<section><h2>{{ label }}</h2><p>{{ items|join(' · ') }}</p></section>{% endif %}{% endfor %}{% endmacro %}
+{% macro ornament() %}{% if motif_count == 2 %}<span class="foot-motif">{{ svg }}</span>{% endif %}{% endmacro %}
+<div class="no-print"><output id="status" aria-live="polite"></output> <button onclick="manual(-.08)">− Condenser</button><button onclick="manual(.08)">+ Aérer</button><button onclick="printChecked()">Imprimer / PDF</button></div>
+<div class="cv-page arch-{{ architecture }}"><header class="cv-header">{% if motif_count %}<span class="header-motif">{{ svg }}</span>{% endif %}<h1>{{ cv.name }}</h1><p class="headline">{{ cv.title }}</p>{% if cv.specialties %}<p>{{ cv.specialties|join(' • ') }}</p>{% endif %}<p>{{ cv.contact }}</p></header>
+{% block columns %}{% endblock %}{{ ornament() }}</div>
+<script>{% include 'paper_controls.js' %}</script></body></html>
